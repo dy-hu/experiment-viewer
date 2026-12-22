@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Can agents put it back? · AppWorld</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#222630;background:linear-gradient(#dfe9f477 1px,transparent 1px),linear-gradient(90deg,#dfe9f477 1px,transparent 1px);background-size:26px 26px;font:20px/1.45 Newsreader,Georgia,serif}
+main{max-width:750px;margin:auto;padding:55px 24px}header,footer,h2{text-align:center}small,footer,summary,.count{font:600 12px/1.6 system-ui;letter-spacing:.04em;color:#545969}
+h1,h2,.hand{font-family:Caveat,'Comic Sans MS',cursive;line-height:1.05}h1{font-size:clamp(46px,9vw,87px);margin:18px 0 24px;transform:rotate(-2deg)}em{color:#dc304c;font-style:normal;position:relative;white-space:nowrap}em svg{position:absolute;width:110%;height:120%;left:-5%;top:-5%;overflow:visible;pointer-events:none}
+h2{font-size:39px;margin:34px 0 14px}mark{background:linear-gradient(transparent 42%,#ffe970 42% 90%,transparent 90%)}p{margin:14px 0}.hand{font-size:26px;font-weight:700}figure{margin:26px 0 12px}.row{display:grid;grid-template-columns:110px 1fr 76px;align-items:center;gap:12px;margin:15px 0}.rail{background:#e6ebef;height:23px;border-radius:4px}.fill{height:100%;border-radius:4px;background:#586680}.row:nth-child(2) .fill{background:#3c74d3}.row:last-child .fill{background:linear-gradient(90deg,#f57e25,#f34167,#a740c5,#4879ed)}.val{text-align:right}.count{display:block}figcaption{text-align:center;color:#585f6e;font-size:16px}details{border-block:1px solid #bdc9d4;padding:12px 0;margin:25px 0;font-size:17px}summary{cursor:pointer;font-size:14px}a{color:#2b529b;text-underline-offset:3px}footer{margin-top:25px}table{width:100%;text-align:right}th:first-child,td:first-child{text-align:left}td,th{padding:5px 2px}button{font:inherit} @media(max-width:500px){main{padding:32px 17px}body{font-size:18px}.row{grid-template-columns:76px 1fr 58px;gap:7px}.hand{font-size:22px}.count{font-size:10px}}
+</style></head><body><main>
+<header><small>APPWORLD &nbsp; / &nbsp; RESEARCH NOTE</small>
+<h1>Can agents <em>put it back?<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path d="M238 8 C112 -7 -14 12 0 57 S266 118 298 59 Q310 8 193 5" fill="none" stroke="#e4394c" stroke-width="2.4"/></svg></em></h1></header>
+<p>We removed a song or changed a payment amount. Could an agent recover the original record <strong>and</strong> reproduce what happened next?</p>
+<h2>Same code, different evidence</h2>
+<figure><div class="row"><span class="hand">No logs</span><div class="rail"><div class="fill" style="width:29.7%"></div></div><div class="val hand">29.7%<span class="count">91/306</span></div></div><div class="row"><span class="hand">Partial</span><div class="rail"><div class="fill" style="width:56.2%"></div></div><div class="val hand">56.2%<span class="count">172/306</span></div></div><div class="row"><span class="hand">Full</span><div class="rail"><div class="fill" style="width:100%"></div></div><div class="val hand">100%<span class="count">306/306</span></div></div><figcaption>Exact matches across 153 cases × two programs per condition.</figcaption></figure>
+<p><mark>Partial logs lifted recovery from 30% to 56%.</mark> Full history contained the missing value. That last bar measures how well agents could replay a recorded answer.</p>
+<h2>What counted as a match?</h2>
+<p><b>77 playlists.</b> Restore the missing track in its original position. Press play. Compare the first song and the entire ordered queue.</p>
+<p><b>76 payment requests.</b> Restore the amount. Have the simulated recipient approve it. Compare both balances, the transaction, approval status and notification.</p>
+<p>Each agent had four candidate values and 24 API calls. Partial logs showed the first half of a playlist or a $10 range. The original state and replay results stayed hidden during development.</p>
+<details><summary>Independent agents, controls &amp; limits</summary>
+<p>Four agents wrote repair code independently with the same limits of three minutes, eight shell commands and 90 lines. Two had no logs. Two could use prior API responses from the same account. All used the same cases in <a href="https://appworld.dev/">AppWorld</a>, a simulator.</p>
+<table><thead><tr><th>Independent runs</th><th>Agent 1</th><th>Agent 2</th></tr></thead><tbody><tr><td>No logs</td><td>43/153</td><td>25/153</td></tr><tr><td>Partial</td><td>90/153</td><td>82/153</td></tr><tr><td>Full</td><td>153/153</td><td>153/153</td></tr></tbody></table>
+<p>One no-log agent expected a missing field and failed all music cases. To separate code quality from evidence, we reran the two log-aware programs without logs for the chart above. The four programs ran on frozen copies of the same simulated worlds. One account could not sign in and one payment history could not load.</p>
+<p>Only one value was damaged per case. We scored only the affected records and listed effects. These results do not measure recovery from call graphs alone.</p></details>
+<footer>Built with <a href="https://appworld.dev/">AppWorld</a> · Layout inspired by <a href="https://microsoft.github.io/FreeHand/">Freehand</a></footer>
+</main></body></html>
